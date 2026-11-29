@@ -20,7 +20,7 @@ function StoryPhoto({ image, title, year }: { image: NonNullable<Story["image"]>
         alt={title}
         aria-hidden={failed || undefined}
         fill
-        sizes="(min-width: 768px) 220px, calc(100vw - 88px)"
+        sizes="(orientation: landscape) and (max-height: 500px) min(28vw, 180px, 35svh), (min-width: 768px) 220px, calc(100vw - 88px)"
         loading="lazy"
         className="object-cover transition duration-700 motion-safe:hover:scale-105"
         draggable={false}
@@ -57,15 +57,15 @@ export default function StorySection({ stories }: StorySectionProps) {
           {stories.map((story, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
+              initial={{ y: 60 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
                 duration: 1.2,
                 delay: index * 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="grid gap-6 rounded-[2rem] border border-white/70 bg-white/70 p-5 shadow-xl shadow-stone-200/50 backdrop-blur md:grid-cols-[220px_1fr] md:p-6"
+              className="story-card grid gap-6 rounded-[2rem] border border-white/70 bg-white/70 p-5 shadow-xl shadow-stone-200/50 backdrop-blur motion-reduce:transform-none! md:grid-cols-[220px_1fr] md:p-6"
             >
               {story.image ? (
                 <StoryPhoto key={story.image.src} image={story.image} title={story.title} year={story.year} />

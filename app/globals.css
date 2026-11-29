@@ -81,6 +81,21 @@ body:has(.invitation-overlay[aria-modal="true"]) {
   100% { opacity: 0; transform: translate(var(--petal-drift), 1200px) rotate(360deg); }
 }
 
+@media (orientation: landscape) and (max-height: 500px) {
+  #story {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+
+  #story .story-card {
+    /* Keep the tallest portrait photo below two thirds of the short viewport. */
+    grid-template-columns: min(28vw, 180px, 35svh) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+  }
+}
+
 .footer-petal {
   animation-name: footer-petal;
   animation-timing-function: linear;
