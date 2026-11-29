@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding Site
 
-## Getting Started
+婚禮邀請網站，包含電子喜帖、活動倒數、照片相簿、故事、婚禮時程、交通資訊與 RSVP。
 
-First, run the development server:
+## 技術與目錄
 
-```bash
+使用 Next.js App Router、React、TypeScript、Tailwind CSS 與 Framer Motion。RSVP 由伺服器端 Route Handler 寫入 Google Sheets。
+
+| 目錄 | 用途 |
+|---|---|
+| `app/` | 首頁、Metadata、Favicon、全域樣式及 RSVP API |
+| `components/`、`hooks/` | 頁面區塊、倒數、相簿、音樂及動態偏好 |
+| `data/` | 婚禮共用資訊、時程及故事 |
+| `lib/` | RSVP 驗證、錯誤契約、請求防護及台北時間格式 |
+| `public/`、`tests/` | 圖片、音樂與 Node 自動化測試 |
+
+## 本機開發
+
+需要 Node.js 20.9 以上及 npm。
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+開啟 `http://localhost:3000`。需要串接 RSVP 時，依 [RSVP 設定文件](RSVP_SETUP.md) 配置伺服器端環境變數。一般開發及測試使用 Mock。Production 與 Preview 目前共用 Sheets 憑證，連到實際 API 的 Preview RSVP 提交可能寫入正式試算表。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 更新婚禮資訊
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+在 [data/wedding.ts](data/wedding.ts) 維護中英文姓名、婚禮日期、文定及家宴時間、場地、地址與 Maps 連結。婚禮日期同時用於 Hero、Story 結婚段落、頁尾與分享描述。倒數取文定時間，維持台北時間（UTC+08:00）。其他故事內容見 [data/story.ts](data/story.ts)。
 
-## Learn More
+現有分享封面位於 `public/gallery/OG_image.png`，其中的文字是圖像的一部分。若日後經主辦方同意更新活動資料，請另行確認封面文字與分享預覽。
 
-To learn more about Next.js, take a look at the following resources:
+## 品質檢查
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+node --test
+node node_modules/typescript/bin/tsc --noEmit --incremental false
+npm run lint
+npm run build
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm run start` 用於檢查已完成 build 的本機 production 版本。Build 會下載專案使用的 Google Fonts。RSVP 自動化測試使用 Mock。
 
-## Deploy on Vercel
+## Vercel 部署
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+在現有 Vercel 專案透過 Git 整合部署。新建專案時匯入 repository，選擇 Next.js preset 並沿用預設 build 指令；RSVP 環境變數與既有 Firewall 規則見 [RSVP 設定文件](RSVP_SETUP.md)。正式部署後可抽查首次開啟喜帖、頁籤圖示及分享預覽。

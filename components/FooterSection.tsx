@@ -3,6 +3,7 @@
 import { useRef, type CSSProperties } from "react";
 import { motion, useInView } from "framer-motion";
 import { Flower2 } from "lucide-react";
+import { weddingInfo } from "@/data/wedding";
 
 const petals = Array.from({ length: 12 }, (_, id) => ({
   id,
@@ -77,11 +78,11 @@ export default function FooterSection() {
 
         <div className="mt-16">
           <p className="font-serif text-4xl tracking-wide text-stone-800 md:text-5xl">
-            Jonathan & Ramita
+            {weddingInfo.couple.groom} & {weddingInfo.couple.bride}
           </p>
 
           <p className="mt-4 tracking-[0.45em] text-stone-400">
-            JANUARY 17, 2027
+            {weddingInfo.englishDate.toUpperCase()}
           </p>
         </div>
       </motion.div>

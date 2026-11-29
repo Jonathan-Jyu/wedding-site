@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { weddingInfo } from "@/data/wedding";
 
 export type Countdown = {
   days: number;
@@ -7,7 +8,7 @@ export type Countdown = {
   seconds: number;
 };
 
-const weddingTime = Date.parse("2027-01-17T15:30:00+08:00");
+const weddingTime = Date.parse(weddingInfo.ceremonyStartsAt);
 
 function getCountdown(remainingMs: number): Countdown {
   const seconds = Math.ceil(remainingMs / 1000);

@@ -14,7 +14,7 @@ export default function HeroSection({ headingRef }: { headingRef: React.Ref<HTML
             </p>
 
             <h1 ref={headingRef} tabIndex={-1} className="mb-6 flex flex-wrap items-center justify-center gap-2 font-serif text-4xl leading-tight text-stone-800 outline-none sm:text-5xl md:text-7xl">
-            <span>Jonathan</span>
+            <span>{weddingInfo.couple.groom}</span>
 
             <Image
                 src="/kitty蝴蝶結_2.png"
@@ -24,7 +24,7 @@ export default function HeroSection({ headingRef }: { headingRef: React.Ref<HTML
                 className="translate-y-[-4px] object-contain w-12 md:w-16"
             />
 
-            <span>Ramita</span>
+            <span>{weddingInfo.couple.bride}</span>
             </h1>
             <p className="mb-8 font-serif text-lg tracking-[0.25em] text-[#b89b8a] md:text-3xl">
             {weddingInfo.couple.groomChineseName} & {weddingInfo.couple.brideChineseName}

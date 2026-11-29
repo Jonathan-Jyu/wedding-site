@@ -178,6 +178,7 @@ test("the invitation leaves initial focus alone and only redirects it for Tab or
       useRef: () => ({ current: refs.shift() }),
     },
     "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
+    "@/data/wedding": { weddingInfo: { couple: { groom: "Groom", bride: "Bride" } } },
   };
   runInNewContext(overlayScript, { exports, require: name => modules[name], document });
   const render = (isOpened, isRevealed) => {

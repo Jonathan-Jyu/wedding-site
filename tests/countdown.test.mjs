@@ -5,9 +5,13 @@ import { runInNewContext } from "node:vm";
 import ts from "typescript";
 
 const source = readFileSync(new URL("../hooks/useCountdown.ts", import.meta.url), "utf8");
-const script = ts.transpileModule(source, {
+const options = {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText;
+};
+const script = ts.transpileModule(source, options).outputText;
+const weddingModule = {};
+const weddingSource = readFileSync(new URL("../data/wedding.ts", import.meta.url), "utf8");
+runInNewContext(ts.transpileModule(weddingSource, options).outputText, { exports: weddingModule });
 const weddingTime = Date.parse("2027-01-17T15:30:00+08:00");
 
 function mount(remainingMs) {
@@ -24,7 +28,7 @@ function mount(remainingMs) {
     useEffect: callback => { effect = callback; },
   };
   runInNewContext(script, {
-    exports, require: () => react, window, document,
+    exports, require: name => ({ react, "@/data/wedding": weddingModule })[name], window, document,
     Date: { parse: Date.parse, now: () => now },
     setTimeout: (callback, delay) => {
       const id = ++nextId;

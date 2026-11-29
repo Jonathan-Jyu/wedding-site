@@ -1,3 +1,6 @@
+const weddingDate = "2027-01-17";
+const ceremonyTime = "15:30";
+
 export const weddingInfo = {
   couple: {
     groom: "Jonathan",
@@ -5,8 +8,11 @@ export const weddingInfo = {
     bride: "Ramita",
     brideChineseName: "謝維玲",
   },
-  date: "2027 / 01 / 17",
-  ceremonyTime: "15:30",
+  date: weddingDate.replaceAll("-", " / "),
+  storyDate: weddingDate.replaceAll("-", "."),
+  englishDate: new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(weddingDate)),
+  ceremonyTime,
+  ceremonyStartsAt: `${weddingDate}T${ceremonyTime}:00+08:00`,
   dinnerTime: "18:30",
   venue: {
     name: "台北萬豪酒店",
@@ -32,14 +38,14 @@ export const galleryImages = [
 
 export const weddingTimeline = [
   {
-    time: "15:30",
+    time: weddingInfo.ceremonyTime,
     icon: "囍",
     title: "文定儀式",
     description: "於 21 樓御廳舉行文定儀式，邀請親友一同見證我們重要的時刻。",
     color: "rose",
   },
   {
-    time: "18:30",
+    time: weddingInfo.dinnerTime,
     icon: "🍽️",
     title: "家宴",
     description: "與家人好友共享晚宴，在溫馨氛圍中一起留下美好的回憶。",

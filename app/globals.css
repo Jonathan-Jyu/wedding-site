@@ -25,16 +25,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: max(60px, calc(env(safe-area-inset-top) + 48px));

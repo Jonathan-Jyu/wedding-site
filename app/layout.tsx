@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { weddingInfo } from "@/data/wedding";
 import "./globals.css";
 
 const siteUrl = "https://wedding-site-rose-gamma.vercel.app";
 const ogImageUrl = `${siteUrl}/gallery/OG_image.png`;
+const title = `${weddingInfo.couple.groom} & ${weddingInfo.couple.bride} Wedding`;
+const description = `Wedding Invitation — ${weddingInfo.englishDate}`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,22 +25,22 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Jonathan & Ramita Wedding",
-  description: "Wedding Invitation — January 17, 2027",
+  title,
+  description,
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
-    title: "Jonathan & Ramita Wedding",
-    description: "Wedding Invitation — January 17, 2027",
+    title,
+    description,
     url: siteUrl,
-    siteName: "Jonathan & Ramita Wedding",
+    siteName: title,
     images: [
       {
         url: ogImageUrl,
         width: 1200,
         height: 630,
-        alt: "Jonathan & Ramita Wedding",
+        alt: title,
         type: "image/png",
       },
     ],
@@ -46,8 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jonathan & Ramita Wedding",
-    description: "Wedding Invitation — January 17, 2027",
+    title,
+    description,
     images: [ogImageUrl],
   },
   robots: {

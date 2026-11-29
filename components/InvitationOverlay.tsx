@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { weddingInfo } from "@/data/wedding";
 
 type InvitationOverlayProps = {
   isOpened: boolean;
@@ -67,9 +68,9 @@ export default function InvitationOverlay({
                 </p>
 
                 <h1 className="font-serif text-3xl leading-tight text-stone-800">
-                  Jonathan
+                  {weddingInfo.couple.groom}
                   <span className="mx-2 text-rose-300">&</span>
-                  Ramita
+                  {weddingInfo.couple.bride}
                 </h1>
 
                 <div className="mx-auto my-5 flex items-center justify-center gap-3 text-rose-300">

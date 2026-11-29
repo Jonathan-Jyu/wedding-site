@@ -1,3 +1,5 @@
+import { weddingInfo } from "./wedding";
+
 export type Story = {
   year: string;
   title: string;
@@ -20,7 +22,7 @@ export const storyTimeline: Story[] = [
     image: { src: "/gallery/20251227.jpg", width: 1179, height: 2080 },
   },
   {
-    year: "2027.01.17",
+    year: weddingInfo.storyDate,
     title: "結婚",
     description:
       "經過一路的陪伴與成長，我們決定攜手走進人生下一個階段。未來的日子裡，也請大家繼續多多指教，與我們一起分享更多幸福與喜悅。",
