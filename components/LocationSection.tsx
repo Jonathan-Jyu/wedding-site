@@ -22,7 +22,9 @@ export default function LocationSection() {
             <div>
               <p className="mb-2 font-semibold text-stone-700">{weddingInfo.venue.name}</p>
               <p className="mb-4 text-sm text-stone-500">
-                {weddingInfo.venue.address}
+                <a href={weddingInfo.venue.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                  {weddingInfo.venue.address}
+                </a>
                 <span className="mt-1 block">{banquetLocation}</span>
               </p>
               <div className="rounded-2xl overflow-hidden shadow-lg">
@@ -44,7 +46,9 @@ export default function LocationSection() {
                 <div>
                   <p className="mb-1 text-sm font-medium text-stone-600">地址</p>
                   <p className="text-stone-700">
-                    {weddingInfo.venue.address}
+                    <a href={weddingInfo.venue.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                      {weddingInfo.venue.address}
+                    </a>
                     <span className="mt-1 block">{banquetLocation}</span>
                   </p>
                 </div>

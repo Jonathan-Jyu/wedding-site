@@ -20,9 +20,10 @@ export const weddingInfo = {
     floor: 21,
     banquetHall: "御廳",
     address: "台北市中山區樂群二路 199 號",
-    googleMapsUrl: "https://maps.app.goo.gl/6hDxZpcdpKC5K3Rx5",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Taipei+Marriott+Hotel%2C+No.+199+Lequn+2nd+Road%2C+Zhongshan+District%2C+Taipei&query_place_id=ChIJKanLVw2sQjQRit_tnMKZm6Q",
     embedUrl:
-      "https://www.google.com/maps?q=Taipei%20Marriott%20Hotel%2C%20No.%20199%20Lequn%202nd%20Road%2C%20Zhongshan%20District%2C%20Taipei&output=embed",
+      "https://www.google.com/maps?cid=11861243104745873290&output=embed",
   },
 };
 
