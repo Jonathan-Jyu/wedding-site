@@ -1,5 +1,7 @@
 import { weddingInfo } from "@/data/wedding";
 
+const banquetLocation = `${weddingInfo.venue.floor} 樓｜${weddingInfo.venue.banquetHall}`;
+
 export default function LocationSection() {
   return (
     <section id="location" className="px-6 py-20">
@@ -21,6 +23,7 @@ export default function LocationSection() {
               <p className="mb-2 font-semibold text-stone-700">{weddingInfo.venue.name}</p>
               <p className="mb-4 text-sm text-stone-500">
                 {weddingInfo.venue.address}
+                <span className="mt-1 block">{banquetLocation}</span>
               </p>
               <div className="rounded-2xl overflow-hidden shadow-lg">
                 <iframe
@@ -42,6 +45,7 @@ export default function LocationSection() {
                   <p className="mb-1 text-sm font-medium text-stone-600">地址</p>
                   <p className="text-stone-700">
                     {weddingInfo.venue.address}
+                    <span className="mt-1 block">{banquetLocation}</span>
                   </p>
                 </div>
                 <div className="h-px bg-stone-200" />

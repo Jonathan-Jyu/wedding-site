@@ -17,7 +17,8 @@ export const weddingInfo = {
   venue: {
     name: "台北萬豪酒店",
     englishName: "Taipei Marriott Hotel",
-    floor: "21樓 御廳",
+    floor: 21,
+    banquetHall: "御廳",
     address: "台北市中山區樂群二路 199 號",
     googleMapsUrl: "https://maps.app.goo.gl/6hDxZpcdpKC5K3Rx5",
     embedUrl:

@@ -41,7 +41,7 @@ export default function HeroSection({ headingRef }: { headingRef: React.Ref<HTML
                 文定儀式與家宴
             </p>
             <p className="text-stone-500">
-                {weddingInfo.venue.englishName}｜{weddingInfo.venue.floor}
+                {weddingInfo.venue.englishName}｜{`${weddingInfo.venue.floor}樓 ${weddingInfo.venue.banquetHall}`}
             </p>
             <div className="my-6 h-px bg-stone-200" />
             <p className="leading-8 text-stone-500">
