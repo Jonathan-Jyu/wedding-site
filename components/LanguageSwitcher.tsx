@@ -54,14 +54,14 @@ export default function LanguageSwitcher({ invitation, disabled }: { invitation:
         <ChevronDown size={12} aria-hidden="true" />
       </button>
       <ul id={listId} hidden={!expanded} aria-label={dictionary.language}
-        className="absolute right-0 top-full mt-2 max-h-[calc(100svh-7rem)] w-max min-w-32 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-white/80 bg-[#fffdf9] p-1 shadow-lg">
+        className="absolute right-0 top-full mt-2 w-max min-w-32 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-white/80 bg-[#fffdf9] p-1 shadow-lg">
         {locales.map((option) => (
           <li key={option}>
             <button
               type="button"
               lang={option}
               aria-pressed={locale === option}
-              className="flex min-h-9 w-full items-center justify-between gap-3 rounded-xl px-3 py-1 text-start text-sm leading-relaxed aria-pressed:bg-rose-50 hover:bg-stone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stone-700"
+              className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3 py-1 text-start text-sm leading-relaxed aria-pressed:bg-rose-50 hover:bg-stone-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stone-700"
               onClick={() => {
                 setLocale(option);
                 setOpen(false);

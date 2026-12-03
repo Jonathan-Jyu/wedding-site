@@ -75,30 +75,28 @@ html[data-language-pending] [data-localized] {
 }
 
 [data-language-switcher] {
-  top: calc(max(0.75rem, env(safe-area-inset-top)) + 2.875rem);
+  --language-switcher-top: calc(max(0.75rem, env(safe-area-inset-top)) + 2.875rem);
+  top: var(--language-switcher-top);
   right: max(0.75rem, env(safe-area-inset-right));
 }
 
 [data-language-switcher="invitation"] {
-  top: max(0.75rem, env(safe-area-inset-top));
+  --language-switcher-top: max(0.75rem, env(safe-area-inset-top));
 }
 
-@media (width < 48rem) {
-  [data-language-switcher] ul:not([hidden]) {
-    display: flex;
-    gap: 0.25rem;
-    margin-top: 0.25rem;
-  }
+[data-language-switcher] ul {
+  --language-switcher-bottom: 0.5rem;
+  max-height: calc(100svh - var(--language-switcher-top) - 2.75rem - var(--language-switcher-bottom) - env(safe-area-inset-bottom));
+}
 
-  [data-language-switcher] li button {
-    padding-inline: 0.5rem;
-    white-space: nowrap;
-  }
+[data-language-switcher="page"] ul {
+  /* Leave the floating music button accessible in short viewports. */
+  --language-switcher-bottom: 5rem;
 }
 
 @media (min-width: 48rem) {
   [data-language-switcher] {
-    top: max(1.25rem, env(safe-area-inset-top));
+    --language-switcher-top: max(1.25rem, env(safe-area-inset-top));
     right: max(1.5rem, env(safe-area-inset-right));
   }
 }
