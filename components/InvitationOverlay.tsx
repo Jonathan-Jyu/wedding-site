@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { weddingInfo } from "@/data/wedding";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 type InvitationOverlayProps = {
   isOpened: boolean;
@@ -17,7 +19,7 @@ export default function InvitationOverlay({
   onRevealed,
 }: InvitationOverlayProps) {
   const dialog = useRef<HTMLDivElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
+  const { locale, dictionary: { invitation } } = useLanguage();
 
   useEffect(() => {
     if (isOpened && !isRevealed) dialog.current?.focus({ preventScroll: true });
@@ -26,22 +28,31 @@ export default function InvitationOverlay({
   return (
     <div
       ref={dialog}
-      tabIndex={-1}
+      lang={locale}
+      tabIndex={isRevealed ? undefined : -1}
       role={isRevealed ? undefined : "dialog"}
       aria-modal={isRevealed ? undefined : true}
-      aria-label={isRevealed ? undefined : "婚禮喜帖"}
-      inert={isRevealed}
+      aria-label={isRevealed ? undefined : invitation.title}
+      className={isRevealed ? "contents" : "invitation-dialog fixed inset-0 z-[100] outline-none"}
       onKeyDown={(event) => {
         if (event.key !== "Tab" || isRevealed) return;
         event.preventDefault();
-        if (document.activeElement !== opener.current) opener.current?.focus();
+        const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")]
+          .filter((button) => !button.closest("[hidden]"));
+        if (buttons.length === 0) return;
+        const index = buttons.findIndex((button) => button === document.activeElement);
+        const next = event.shiftKey ? (index <= 0 ? buttons.length - 1 : index - 1) : (index + 1) % buttons.length;
+        buttons[next].focus();
       }}
+    >
+    <div
+      inert={isRevealed}
       onTransitionEnd={(event) => {
         if (isOpened && event.target === event.currentTarget && event.propertyName === "opacity") {
           onRevealed();
         }
       }}
-      className={`invitation-overlay fixed inset-0 z-[100] overflow-hidden bg-[#faf7f2] text-stone-800 outline-none transition-opacity duration-1000 motion-reduce:transition-none ${
+      className={`invitation-overlay fixed inset-0 overflow-hidden bg-[#faf7f2] text-stone-800 outline-none transition-opacity duration-1000 motion-reduce:transition-none ${
         isOpened ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
@@ -59,15 +70,15 @@ export default function InvitationOverlay({
               }`}
             >
               <div
-                className={`absolute left-1/2 z-30 w-[82%] -translate-x-1/2 rounded-[1.7rem] border border-white/80 bg-[#fffdf9] px-6 py-7 text-center shadow-2xl shadow-stone-200/70 transition-all duration-1000 ease-out motion-reduce:transition-none ${
-                  isOpening ? "top-0 opacity-100" : "top-[150px] opacity-100"
+                className={`absolute left-1/2 z-30 w-[82%] -translate-x-1/2 rounded-[1.7rem] border border-white/80 bg-[#fffdf9] px-6 py-7 text-center shadow-2xl shadow-stone-200/70 ${
+                  isOpening ? "top-0 transition-all duration-1000 ease-out motion-reduce:transition-none" : "top-[150px]"
                 }`}
               >
                 <p className="mb-3 text-[11px] tracking-[0.35em] text-rose-300">
                   WEDDING INVITATION
                 </p>
 
-                <h1 className="font-serif text-3xl leading-tight text-stone-800">
+                <h1 className="font-serif text-3xl leading-tight text-stone-800 max-[350px]:-mx-5 max-[350px]:text-2xl max-[350px]:leading-[37.5px]">
                   {weddingInfo.couple.groom}
                   <span className="mx-2 text-rose-300">&</span>
                   {weddingInfo.couple.bride}
@@ -79,10 +90,10 @@ export default function InvitationOverlay({
                   <span className="h-px w-12 bg-rose-200" />
                 </div>
 
-                <p className="mt-6 text-sm leading-7 text-stone-500">
-                  誠摯邀請您，
+                <p data-localized className="mt-6 h-14 text-sm leading-7 text-stone-500">
+                  {invitation.greeting}
                   <br />
-                  與我們一同分享這份喜悅。
+                  {invitation.message}
                 </p>
               </div>
 
@@ -102,19 +113,21 @@ export default function InvitationOverlay({
               </div>
 
               <button
-                ref={opener}
+                data-localized
                 onClick={openInvitation}
                 disabled={isOpening}
-                className={`absolute bottom-0 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-stone-800 px-8 py-3 text-sm font-medium text-white shadow-xl transition motion-safe:hover:scale-105 hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-stone-700 disabled:cursor-not-allowed ${
+                className={`absolute bottom-0 left-1/2 z-[70] w-max max-w-[90%] -translate-x-1/2 rounded-full bg-stone-800 px-8 py-3 text-sm leading-5 font-medium whitespace-nowrap text-white shadow-xl transition motion-safe:hover:scale-105 hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-stone-700 disabled:cursor-not-allowed ${
                   isOpening ? "opacity-0" : "opacity-100"
                 }`}
               >
-                開啟喜帖 ♡
+                {invitation.open} ♡
               </button>
             </div>
           </div>
         </>
       )}
+    </div>
+    <LanguageSwitcher invitation={!isRevealed} disabled={!isRevealed && (isOpening || isOpened)} />
     </div>
   );
 }

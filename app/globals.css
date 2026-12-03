@@ -37,17 +37,17 @@ html {
   }
 }
 
-html:has(.invitation-overlay[aria-modal="true"]) {
+html:has(.invitation-dialog[aria-modal="true"]) {
   scrollbar-gutter: stable;
 }
 
-body:has(.invitation-overlay[aria-modal="true"]) {
+body:has(.invitation-dialog[aria-modal="true"]) {
   overflow: hidden;
 }
 
 /* The 520px envelope only needs a scroller when it cannot fit with 32px of padding. */
 @media (height < 552px) {
-  html:has(.invitation-overlay[aria-modal="true"]) {
+  html:has(.invitation-dialog[aria-modal="true"]) {
     scrollbar-gutter: auto;
   }
 
@@ -62,6 +62,44 @@ body:has(.invitation-overlay[aria-modal="true"]) {
       max(1.5rem, env(safe-area-inset-right))
       max(1rem, env(safe-area-inset-bottom))
       max(1.5rem, env(safe-area-inset-left));
+  }
+}
+
+html[data-language-pending] [data-localized] {
+  visibility: hidden;
+}
+
+[data-localized]:lang(th),
+[data-language-switcher] :lang(th) {
+  font-family: "Leelawadee UI", Thonburi, "Noto Sans Thai", Arial, sans-serif;
+}
+
+[data-language-switcher] {
+  top: calc(max(0.75rem, env(safe-area-inset-top)) + 2.875rem);
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+[data-language-switcher="invitation"] {
+  top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@media (width < 48rem) {
+  [data-language-switcher] ul:not([hidden]) {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+  }
+
+  [data-language-switcher] li button {
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 48rem) {
+  [data-language-switcher] {
+    top: max(1.25rem, env(safe-area-inset-top));
+    right: max(1.5rem, env(safe-area-inset-right));
   }
 }
 

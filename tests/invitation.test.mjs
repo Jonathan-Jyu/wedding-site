@@ -169,7 +169,10 @@ test("the invitation leaves initial focus alone and only redirects it for Tab or
   const focus = [];
   const document = { activeElement: null };
   const dialog = { focus: options => focus.push(["dialog", options.preventScroll]) };
-  const opener = { focus: () => focus.push(["opener"]) };
+  const opener = { closest: () => null, focus: () => focus.push(["opener"]) };
+  const language = { closest: () => null, focus: () => focus.push(["language"]) };
+  const hiddenOption = { closest: () => ({}), focus: () => assert.fail("Hidden option received focus") };
+  dialog.querySelectorAll = () => [opener, language, hiddenOption];
   const jsx = (type, props) => ({ type, props });
   let refs, effect;
   const modules = {
@@ -179,10 +182,12 @@ test("the invitation leaves initial focus alone and only redirects it for Tab or
     },
     "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
     "@/data/wedding": { weddingInfo: { couple: { groom: "Groom", bride: "Bride" } } },
+    "@/contexts/LanguageContext": { useLanguage: () => ({ locale: "zh-TW", dictionary: { invitation: {} } }) },
+    "./LanguageSwitcher": { default: "LanguageSwitcher" },
   };
   runInNewContext(overlayScript, { exports, require: name => modules[name], document });
   const render = (isOpened, isRevealed) => {
-    refs = [dialog, opener];
+    refs = [dialog];
     const overlay = exports.default({ isOpened, isRevealed });
     effect();
     return overlay.props;
@@ -191,16 +196,21 @@ test("the invitation leaves initial focus alone and only redirects it for Tab or
   const { onKeyDown } = render(false, false);
   assert.deepEqual(focus, []);
   let prevented = 0;
-  const keydown = key => onKeyDown({ key, preventDefault: () => prevented++ });
+  const keydown = (key, shiftKey = false) => onKeyDown({ key, shiftKey, currentTarget: dialog, preventDefault: () => prevented++ });
   keydown("Enter");
   assert.equal(prevented, 0);
   keydown("Tab");
   assert.deepEqual(focus, [["opener"]]);
   document.activeElement = opener;
   keydown("Tab");
-  assert.equal(prevented, 2);
-  assert.deepEqual(focus, [["opener"]]);
+  assert.deepEqual(focus, [["opener"], ["language"]]);
+  document.activeElement = language;
+  keydown("Tab");
+  document.activeElement = opener;
+  keydown("Tab", true);
+  assert.equal(prevented, 4);
+  assert.deepEqual(focus, [["opener"], ["language"], ["opener"], ["language"]]);
   render(true, false);
   render(true, true);
-  assert.deepEqual(focus, [["opener"], ["dialog", true]]);
+  assert.deepEqual(focus, [["opener"], ["language"], ["opener"], ["language"], ["dialog", true]]);
 });

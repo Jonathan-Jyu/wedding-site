@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LanguageProvider } from "@/contexts/LanguageContext";
+import { defaultLocale, languageBootstrap } from "@/data/i18n";
 import { weddingInfo } from "@/data/wedding";
 import "./globals.css";
 
@@ -66,10 +68,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="zh-TW"
+      lang={defaultLocale}
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <head><script dangerouslySetInnerHTML={{ __html: languageBootstrap }} /></head>
+      <body className="flex min-h-full flex-col"><LanguageProvider>{children}</LanguageProvider></body>
     </html>
   );
 }
