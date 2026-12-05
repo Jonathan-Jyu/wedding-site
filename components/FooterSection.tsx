@@ -4,6 +4,10 @@ import { useRef, type CSSProperties } from "react";
 import { motion, useInView } from "framer-motion";
 import { Flower2 } from "lucide-react";
 import { weddingInfo } from "@/data/wedding";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+const thaiWeddingDate = new Intl.DateTimeFormat("th-TH-u-ca-gregory", { dateStyle: "long", timeZone: "Asia/Taipei" })
+  .format(new Date(weddingInfo.ceremonyStartsAt));
 
 const petals = Array.from({ length: 12 }, (_, id) => ({
   id,
@@ -17,11 +21,12 @@ const petals = Array.from({ length: 12 }, (_, id) => ({
 }));
 
 export default function FooterSection() {
+  const { locale, dictionary: { footer } } = useLanguage();
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section);
 
   return (
-    <section ref={section} className="relative overflow-hidden px-6 py-28">
+    <section ref={section} data-localized className="relative overflow-hidden px-6 py-28">
       {/* 花瓣 */}
       <div aria-hidden="true" data-petals-visible={visible} className="pointer-events-none absolute inset-0 overflow-hidden">
         {petals.map((petal) => (
@@ -55,25 +60,25 @@ export default function FooterSection() {
         className="relative mx-auto max-w-3xl text-center"
       >
         <p className="mb-5 text-xs tracking-[0.45em] text-rose-300">
-          THANK YOU
+          {footer.eyebrow}
         </p>
 
         <h2 className="mb-8 font-serif text-5xl text-stone-800 md:text-6xl">
-          With Love
+          {footer.title}
         </h2>
 
         <div className="mx-auto mb-10 h-px w-24 bg-gradient-to-r from-transparent via-rose-200 to-transparent" />
 
         <p className="mx-auto max-w-2xl font-serif text-[1.25rem] italic leading-[2.6rem] text-[#8f8178] md:text-[1.45rem]">
-          Thank you for being part of our journey,
+          {footer.thanks}
           <br />
-          for every moment of love, laughter, and kindness along the way.
+          {footer.thanksEnd}
         </p>
 
         <p className="mt-14 font-serif text-2xl italic tracking-[0.02em] leading-10 text-[#c6a77d] md:text-3xl">
-          &quot;With you, every ordinary moment
+          {footer.quote}
           <br />
-          becomes something unforgettable.&quot;
+          {footer.quoteEnd}
         </p>
 
         <div className="mt-16">
@@ -82,7 +87,7 @@ export default function FooterSection() {
           </p>
 
           <p className="mt-4 tracking-[0.45em] text-stone-400">
-            {weddingInfo.englishDate.toUpperCase()}
+            {locale === "th" ? thaiWeddingDate : weddingInfo.englishDate.toUpperCase()}
           </p>
         </div>
       </motion.div>

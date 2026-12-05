@@ -74,6 +74,14 @@ html[data-language-pending] [data-localized] {
   font-family: "Leelawadee UI", Thonburi, "Noto Sans Thai", Arial, sans-serif;
 }
 
+main > section[data-localized]:lang(th) .font-serif {
+  font-family: inherit;
+}
+
+main > section[data-localized]:lang(th) [class*="tracking-"] {
+  letter-spacing: normal;
+}
+
 [data-language-switcher] {
   --language-switcher-top: calc(max(0.75rem, env(safe-area-inset-top)) + 2.875rem);
   top: var(--language-switcher-top);

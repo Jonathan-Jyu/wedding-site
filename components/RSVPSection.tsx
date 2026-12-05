@@ -4,6 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { readRSVPResponse, RSVP_NETWORK_ERROR, RSVP_VALIDATION_MESSAGES as messages } from "@/lib/rsvp-errors";
 import { validateRSVP } from "@/lib/rsvp-validation";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { formatCopy } from "@/data/i18n";
+import { localizeRSVPError } from "@/data/i18n-rsvp";
 
 interface FormData {
   name: string;
@@ -19,6 +22,7 @@ interface SubmitState {
   loading: boolean;
   success: boolean;
   error: string | null;
+  previousUncertain?: boolean;
 }
 
 const initialFormData: FormData = {
@@ -54,6 +58,7 @@ function CounterField({
   invalid,
   onChange,
 }: CounterFieldProps) {
+  const { dictionary: { rsvp } } = useLanguage();
   const labelId = useId();
   const descriptionId = description ? `${labelId}-description` : undefined;
   const decrease = () => onChange(Math.max(min, value - 1));
@@ -73,7 +78,7 @@ function CounterField({
           <button
             type="button"
             onClick={decrease}
-            aria-label={`減少${label}`}
+            aria-label={formatCopy(rsvp.decrease, { label })}
             className={`flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl text-stone-500 shadow-sm transition hover:bg-rose-50 disabled:opacity-40 ${focusRing}`}
             disabled={value <= min}
           >
@@ -87,7 +92,7 @@ function CounterField({
           <button
             type="button"
             onClick={increase}
-            aria-label={`增加${label}`}
+            aria-label={formatCopy(rsvp.increase, { label })}
             className={`flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl text-stone-500 shadow-sm transition hover:bg-rose-50 disabled:opacity-40 ${focusRing}`}
             disabled={value >= max}
           >
@@ -100,6 +105,7 @@ function CounterField({
 }
 
 export default function RSVPSection() {
+  const { locale, dictionary: { rsvp } } = useLanguage();
   const [formData, setFormData] = useState(initialFormData);
   const [formVersion, setFormVersion] = useState(0);
   const submission = useRef<{ version: number; status: SubmissionStatus }>({ version: 0, status: "idle" });
@@ -186,7 +192,7 @@ export default function RSVPSection() {
     }
 
     const wasUncertain = guard.status === "uncertain";
-    if (wasUncertain && !window.confirm("前一次回覆可能已成功送出。確定要再送出一份回覆嗎？")) return;
+    if (wasUncertain && !window.confirm(rsvp.confirm)) return;
 
     guard.status = "pending";
     setSubmitState({ loading: true, success: false, error: null });
@@ -216,16 +222,18 @@ export default function RSVPSection() {
       setSubmitState({ loading: false, success: true, error: null });
     } else {
       guard.status = result.uncertain || wasUncertain ? "uncertain" : "idle";
-      const error = wasUncertain && !result.uncertain
-        ? `${result.error}前一次回覆可能已成功送出，請先與我們確認。`
-        : result.error;
-      setSubmitState({ loading: false, success: false, error });
+      setSubmitState({
+        loading: false,
+        success: false,
+        error: result.error,
+        previousUncertain: wasUncertain && !result.uncertain,
+      });
     }
   };
 
   if (submitState.success) {
     return (
-      <section id="rsvp" className="px-6 py-24">
+      <section id="rsvp" data-localized className="px-6 py-24">
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -235,22 +243,22 @@ export default function RSVPSection() {
         >
           <p className="mb-4 text-5xl text-rose-300">♡</p>
           <p className="mb-3 text-xs tracking-[0.4em] text-rose-300">
-            THANK YOU
+            {rsvp.thanks}
           </p>
           <h2 ref={successHeading} tabIndex={-1} className="font-serif text-4xl text-stone-800">
-            我們已收到您的回覆
+            {rsvp.success}
           </h2>
           <p className="mt-5 leading-8 text-stone-500">
-            謝謝您的回覆，
+            {rsvp.successIntro}
             <br />
-            期待在婚禮當天與您相見。
+            {rsvp.successEnd}
           </p>
 
           <button
             onClick={startNewResponse}
             className={`mt-10 rounded-full bg-stone-800 px-8 py-3 text-sm font-medium text-white shadow-lg transition motion-safe:hover:scale-105 hover:bg-stone-700 ${focusRing}`}
           >
-            填寫另一份回覆
+            {rsvp.another}
           </button>
         </motion.div>
       </section>
@@ -258,24 +266,24 @@ export default function RSVPSection() {
   }
 
   return (
-    <section id="rsvp" className="relative overflow-hidden px-6 py-24">
+    <section id="rsvp" data-localized className="relative overflow-hidden px-6 py-24">
       <div className="absolute left-[-120px] top-10 h-80 w-80 rounded-full bg-rose-100/50 blur-3xl" />
       <div className="absolute bottom-0 right-[-120px] h-80 w-80 rounded-full bg-amber-100/50 blur-3xl" />
 
       <div className="relative mx-auto max-w-5xl">
         <div className="mb-14 text-center">
-          <p className="mb-3 text-xs tracking-[0.4em] text-rose-300">RSVP</p>
+          <p className="mb-3 text-xs tracking-[0.4em] text-rose-300">{rsvp.eyebrow}</p>
 
           <h2 ref={formHeading} tabIndex={-1} className="font-serif text-4xl text-stone-800 md:text-5xl">
-            期待與你們相見
+            {rsvp.title}
           </h2>
 
           <div className="mx-auto mt-5 h-px w-20 bg-gradient-to-r from-transparent via-rose-200 to-transparent" />
 
           <p className="mx-auto mt-5 max-w-md leading-7 text-stone-500">
-            請留下您的回覆，
+            {rsvp.intro}
             <br className="hidden md:block" />
-            讓我們為這一天準備最合適的安排。
+            {locale !== "zh-TW" && " "}{rsvp.introEnd}
           </p>
         </div>
 
@@ -289,18 +297,19 @@ export default function RSVPSection() {
           }}
           className="mx-auto max-w-3xl rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-2xl shadow-stone-200/60 backdrop-blur md:p-10"
         >
-          <p role="status" className="sr-only">{submitState.loading ? "送出中..." : ""}</p>
+          <p role="status" className="sr-only">{submitState.loading ? rsvp.sending : ""}</p>
           <form onSubmit={handleSubmit} noValidate aria-busy={submitState.loading} className="space-y-7">
             {submitState.error && (
               <div id={errorId} ref={errorSummary} role="alert" tabIndex={-1} className="rounded-2xl border border-rose-100 bg-rose-50 px-5 py-4 text-sm text-rose-700">
-                {submitState.error}
+                {localizeRSVPError(submitState.error, rsvp)}
+                {submitState.previousUncertain && rsvp.separator + rsvp.previous}
               </div>
             )}
 
             <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <label htmlFor="rsvp-name" className="mb-2 block text-sm font-medium text-stone-700">
-                  怎麼稱呼您？ <span className="text-rose-400">*</span>
+                  {rsvp.name} <span className="text-rose-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -310,14 +319,14 @@ export default function RSVPSection() {
                   {...errorAttributes(submitState.error === messages.name)}
                   value={formData.name}
                   onChange={(e) => updateField("name", e.target.value)}
-                  placeholder="請留下您的姓名"
+                  placeholder={rsvp.nameHint}
                   className={`w-full rounded-2xl border border-stone-200 bg-[#fffaf7] px-5 py-4 text-stone-800 transition placeholder:text-stone-300 focus:border-rose-200 focus:bg-white ${focusRing}`}
                 />
               </div>
 
               <div>
                 <label htmlFor="rsvp-phone" className="mb-2 block text-sm font-medium text-stone-700">
-                  聯絡電話 <span className="text-rose-400">*</span>
+                  {rsvp.phone} <span className="text-rose-400">*</span>
                 </label>
                 <input
                   type="tel"
@@ -327,7 +336,7 @@ export default function RSVPSection() {
                   {...errorAttributes(submitState.error === messages.phone)}
                   value={formData.phone}
                   onChange={(e) => updateField("phone", e.target.value)}
-                  placeholder="例如：0912-345-678"
+                  placeholder={rsvp.phoneHint}
                   className={`w-full rounded-2xl border border-stone-200 bg-[#fffaf7] px-5 py-4 text-stone-800 transition placeholder:text-stone-300 focus:border-rose-200 focus:bg-white ${focusRing}`}
                 />
               </div>
@@ -335,7 +344,7 @@ export default function RSVPSection() {
 
             <fieldset className="min-w-0" aria-describedby={submitState.error === messages.attending || submitState.error === messages.declining ? errorId : undefined}>
               <legend className="mb-3 block text-sm font-medium text-stone-700">
-                是否出席家宴 <span className="text-rose-400">*</span>
+                {rsvp.attendance} <span className="text-rose-400">*</span>
               </legend>
 
               <div className="grid gap-4 md:grid-cols-2">
@@ -349,9 +358,9 @@ export default function RSVPSection() {
                       : "border-stone-200 bg-[#fffaf7] text-stone-600 hover:bg-white"
                   }`}
                 >
-                  <span className="block font-medium">❤️ 要，我要去</span>
+                  <span className="block font-medium">{rsvp.yes}</span>
                   <span className="mt-1 block text-sm opacity-70">
-                    期待與新人一起分享喜悅
+                    {rsvp.yesNote}
                   </span>
                 </label>
                 </div>
@@ -366,9 +375,9 @@ export default function RSVPSection() {
                       : "border-stone-200 bg-[#fffaf7] text-stone-600 hover:bg-white"
                   }`}
                 >
-                  <span className="block font-medium">😢 抱歉，已有安排無法出席</span>
+                  <span className="block font-medium">{rsvp.no}</span>
                   <span className="mt-1 block text-sm opacity-70">
-                    送上祝福，我們也會收到
+                    {rsvp.noNote}
                   </span>
                 </label>
                 </div>
@@ -383,8 +392,8 @@ export default function RSVPSection() {
                 className="grid gap-4"
               >
                 <CounterField
-                  label="一起出席的人數"
-                  description="包含您自己"
+                  label={rsvp.guests}
+                  description={rsvp.includesSelf}
                   invalid={submitState.error === messages.guests}
                   min={1}
                   max={10}
@@ -393,7 +402,7 @@ export default function RSVPSection() {
                 />
 
                 <CounterField
-                  label="需要素食的人數"
+                  label={rsvp.vegetarian}
                   invalid={submitState.error === messages.vegetarian || submitState.error === messages.vegetarianLimit}
                   min={0}
                   max={formData.guests}
@@ -402,9 +411,8 @@ export default function RSVPSection() {
                 />
 
                 <CounterField
-                  label="需要兒童座椅 / 餐具的人數"
+                  label={rsvp.children}
                   invalid={submitState.error === messages.children || submitState.error === messages.childrenLimit}
-                //   description="需兒童座椅或餐具"
                   min={0}
                   max={formData.guests}
                   value={formData.children}
@@ -415,14 +423,14 @@ export default function RSVPSection() {
 
             <div>
               <label htmlFor="rsvp-message" className="mb-2 block text-sm font-medium text-stone-700">
-                想說的話
+                {rsvp.message}
               </label>
               <textarea
                 id="rsvp-message"
                 {...errorAttributes(submitState.error === messages.message)}
                 value={formData.message}
                 onChange={(e) => updateField("message", e.target.value)}
-                placeholder="留下您的祝福或備註"
+                placeholder={rsvp.messageHint}
                 rows={4}
                 className={`w-full resize-none rounded-2xl border border-stone-200 bg-[#fffaf7] px-5 py-4 text-stone-800 transition placeholder:text-stone-300 focus:border-rose-200 focus:bg-white ${focusRing}`}
               />
@@ -433,7 +441,7 @@ export default function RSVPSection() {
               disabled={submitState.loading}
               className={`w-full rounded-full bg-stone-800 px-8 py-4 text-sm font-medium tracking-[0.15em] text-white shadow-xl transition motion-safe:hover:scale-[1.01] hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
             >
-              {submitState.loading ? "送出中..." : "送出回覆 ♡"}
+              {submitState.loading ? rsvp.sending : rsvp.submit}
             </button>
           </form>
         </motion.div>

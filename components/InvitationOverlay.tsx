@@ -116,7 +116,7 @@ export default function InvitationOverlay({
                 data-localized
                 onClick={openInvitation}
                 disabled={isOpening}
-                className={`absolute bottom-0 left-1/2 z-[70] w-max max-w-[90%] -translate-x-1/2 rounded-full bg-stone-800 px-8 py-3 text-sm leading-5 font-medium whitespace-nowrap text-white shadow-xl transition motion-safe:hover:scale-105 hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-stone-700 disabled:cursor-not-allowed ${
+                className={`absolute bottom-0 left-1/2 z-[70] grid h-11 w-[180px] -translate-x-1/2 place-items-center rounded-full bg-stone-800 px-8 text-sm leading-5 font-medium whitespace-nowrap text-white shadow-xl transition motion-safe:hover:scale-105 hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-stone-700 disabled:cursor-not-allowed ${
                   isOpening ? "opacity-0" : "opacity-100"
                 }`}
               >

@@ -1,3 +1,6 @@
+import { sectionCopy, type SectionCopy } from "./i18n-sections";
+import { rsvpCopy, type RSVPCopy } from "./i18n-rsvp";
+
 export const locales = ["zh-TW", "en", "th"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "zh-TW";
@@ -11,7 +14,8 @@ export const languageLabels = {
 
 type Venue = { englishName: string; floor: number; banquetHall: string };
 
-export type Dictionary = {
+export type Dictionary = SectionCopy & {
+  rsvp: RSVPCopy;
   language: string;
   invitation: { title: string; greeting: string; message: string; open: string };
   hero: { ceremony: string; venue: (venue: Venue) => string; greeting: string; message: string };
@@ -20,8 +24,14 @@ export type Dictionary = {
 const ordinals = new Intl.PluralRules("en", { type: "ordinal" });
 const suffixes = { zero: "th", one: "st", two: "nd", few: "rd", many: "th", other: "th" };
 
+function englishOrdinal(value: number): string {
+  return `${value}${suffixes[ordinals.select(value)]}`;
+}
+
 export const dictionaries = {
   "zh-TW": {
+    ...sectionCopy["zh-TW"],
+    rsvp: rsvpCopy["zh-TW"],
     language: "選擇語言",
     invitation: {
       title: "婚禮喜帖",
@@ -37,6 +47,8 @@ export const dictionaries = {
     },
   },
   en: {
+    ...sectionCopy.en,
+    rsvp: rsvpCopy.en,
     language: "Choose language",
     invitation: {
       title: "Wedding invitation",
@@ -47,12 +59,14 @@ export const dictionaries = {
     hero: {
       ceremony: "Engagement Ceremony & Family Banquet",
       venue: ({ englishName, floor, banquetHall }) =>
-        `${englishName} | ${floor}${suffixes[ordinals.select(floor)]} Floor, ${banquetHall}`,
-      greeting: "Thank you for being part of this special day in our lives.",
+        `${englishName} | ${englishOrdinal(floor)} Floor｜${banquetHall}`,
+      greeting: "Thank you for being part of our journey to this special day.",
       message: "We look forward to sharing our joy with you.",
     },
   },
   th: {
+    ...sectionCopy.th,
+    rsvp: rsvpCopy.th,
     language: "เลือกภาษา",
     invitation: {
       title: "การ์ดเชิญงานแต่งงาน",
@@ -63,11 +77,20 @@ export const dictionaries = {
     hero: {
       ceremony: "พิธีหมั้นและงานเลี้ยงครอบครัว",
       venue: ({ floor, banquetHall }) => `โรงแรมไทเป แมริออท | ชั้น ${floor} ห้องจัดเลี้ยง ${banquetHall}`,
-      greeting: "ขอบคุณที่ร่วมเป็นส่วนหนึ่งในวันสำคัญของชีวิตเรา",
-      message: "เราหวังว่าจะได้แบ่งปันความสุขนี้กับทุกคน",
+      greeting: "ขอบคุณที่อยู่เคียงข้างเราตลอดเส้นทางจนถึงวันสำคัญนี้",
+      message: "เราตั้งตารอที่จะได้แบ่งปันความสุขนี้กับทุกคน",
     },
   },
 } satisfies Record<Locale, Dictionary>;
+
+export function formatCopy(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => {
+    if (key === "ordinalFloor" && typeof values.floor === "number") {
+      return englishOrdinal(values.floor);
+    }
+    return String(values[key] ?? match);
+  });
+}
 
 export function readLocale(search: string, readPreference: () => string | null): Locale {
   const requested = new URLSearchParams(search).get("lang");

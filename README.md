@@ -33,9 +33,11 @@ npm run dev
 
 ## 語言切換
 
-喜帖與 Hero 支援繁體中文、英文、泰文。以 `?lang=zh-TW`、`?lang=en` 或 `?lang=th` 分享指定語言。合法的網址設定優先，其次是瀏覽器內儲存的選擇，最後使用繁體中文。切換選單會更新原網址並保留其他參數及頁面錨點。
+喜帖、Hero、Gallery、Story、Timeline、RSVP、Location 與頁尾支援繁體中文、英文、泰文。以 `?lang=zh-TW`、`?lang=en` 或 `?lang=th` 分享指定語言。合法的網址設定優先，其次是瀏覽器內儲存的選擇，最後使用繁體中文。切換選單會更新原網址並保留其他參數及頁面錨點。
 
-翻譯統一在 [data/i18n.ts](data/i18n.ts) 維護，姓名、日期和場地等資料仍從 `data/wedding.ts` 取得。其他區塊的完整翻譯列於 Phase 6B。
+[data/i18n.ts](data/i18n.ts) 彙整喜帖、Hero、[其他區塊文案](data/i18n-sections.ts) 與 [RSVP 文案及錯誤翻譯](data/i18n-rsvp.ts)。新增或修改翻譯欄位時請同步更新三語。姓名、婚禮日期、時間及場地仍從 `data/wedding.ts` 取得，故事日期和素材仍在 `data/story.ts`。RSVP 表單切換語言只轉換顯示文字，錯誤翻譯使用既有安全訊息對應，API 契約與 Google Sheets 寫入格式沿用。
+
+導覽、倒數和音樂按鈕維持原有英文。Google Maps 嵌入介面的語言由 Google 提供。
 
 ## 品質檢查
 

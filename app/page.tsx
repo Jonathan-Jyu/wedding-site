@@ -74,7 +74,7 @@ export default function Home() {
         openInvitation={openInvitation}
         onRevealed={() => setIsInvitationRevealed(true)}
       />
-    <main lang="zh-TW" inert={!isInvitationRevealed} className="bg-[#faf7f2] text-stone-800">
+    <main inert={!isInvitationRevealed} className="bg-[#faf7f2] text-stone-800">
       <FloatingNavbar />
       <HeroSection headingRef={homeHeading} />
       <GallerySection

@@ -1,27 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { weddingTimeline } from "@/data/wedding";
+import { weddingInfo, weddingTimeline } from "@/data/wedding";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { formatCopy } from "@/data/i18n";
 
 export default function TimelineSection() {
+  const { locale, dictionary: { timeline } } = useLanguage();
   return (
-    <section id="timeline" className="px-6 py-20">
+    <section id="timeline" data-localized className="px-6 py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-14 text-center">
             <p className="mb-3 text-xs tracking-[0.4em] text-rose-300">
-              WEDDING TIMELINE
+              {timeline.eyebrow}
             </p>
 
             <h2 className="font-serif text-4xl text-stone-800 md:text-5xl">
-              婚禮時光
+              {timeline.title}
             </h2>
 
             <div className="mx-auto mt-5 h-px w-20 bg-gradient-to-r from-transparent via-rose-200 to-transparent" />
 
             <p className="mx-auto mt-5 max-w-md leading-7 text-stone-500">
-              在這一天，
+              {timeline.intro}
               <br className="hidden md:block" />
-              我們將與最重要的人一起分享幸福與喜悅。
+              {locale !== "zh-TW" && " "}{timeline.introEnd}
             </p>
           </div>
 
@@ -30,7 +33,7 @@ export default function TimelineSection() {
               <div className="absolute left-6 top-8 hidden h-[calc(100%-4rem)] w-px bg-gradient-to-b from-rose-200 via-amber-200 to-rose-100 md:block" />
               {weddingTimeline.map((item, index) => (
                 <motion.div
-                  key={index}
+                  key={item.id}
                   initial={{ opacity: 0, y: 80 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: false, amount: 0.25 }}
@@ -66,11 +69,11 @@ export default function TimelineSection() {
 
                   <div>
                     <p className="mb-2 text-xl font-semibold text-stone-800">
-                      {item.title}
+                      {timeline[item.id].title}
                     </p>
 
                     <p className="leading-7 text-stone-500">
-                      {item.description}
+                      {formatCopy(timeline[item.id].description, { floor: weddingInfo.venue.floor, hall: weddingInfo.venue.banquetHall })}
                     </p>
                   </div>
                 </motion.div>

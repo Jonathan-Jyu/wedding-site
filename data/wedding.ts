@@ -20,6 +20,7 @@ export const weddingInfo = {
     floor: 21,
     banquetHall: "御廳",
     address: "台北市中山區樂群二路 199 號",
+    englishAddress: "No. 199, Lequn 2nd Road, Zhongshan District, Taipei",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Taipei+Marriott+Hotel%2C+No.+199+Lequn+2nd+Road%2C+Zhongshan+District%2C+Taipei&query_place_id=ChIJKanLVw2sQjQRit_tnMKZm6Q",
     embedUrl:
@@ -40,17 +41,15 @@ export const galleryImages = [
 
 export const weddingTimeline = [
   {
+    id: "ceremony",
     time: weddingInfo.ceremonyTime,
     icon: "囍",
-    title: "文定儀式",
-    description: "於 21 樓御廳舉行文定儀式，邀請親友一同見證我們重要的時刻。",
     color: "rose",
   },
   {
+    id: "dinner",
     time: weddingInfo.dinnerTime,
     icon: "🍽️",
-    title: "家宴",
-    description: "與家人好友共享晚宴，在溫馨氛圍中一起留下美好的回憶。",
     color: "amber",
   },
-];
+] as const;
